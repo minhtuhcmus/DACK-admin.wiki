@@ -114,7 +114,8 @@
 | Field Name  | Type   | Description  |
 | ------------|--------| ------------|
 | username    | String   | username |
-| password    | String   | password |
+| oldPassword    | String   | mật khẩu cũ |
+| newPassword    | String   | mật khẩu mới |
 
 ### Example
 
