@@ -6,3 +6,4 @@
 |-2 | Wrong Password | Sai Mật Khẩu|
 |-3 | Can not get... | Không thể lấy thông tin...(dùng chung cho các method GET)|
 |-4 | Username Is Already Existed. Please Choose Another Username. | Tên đăng nhập đã tồn tại (khi tạo user)|
+|-5 | Account Has Been Blocked | Tài khoản đã bị khóa|
