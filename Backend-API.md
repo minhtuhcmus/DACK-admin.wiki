@@ -28,7 +28,7 @@
 ### Request Body
 | Field Name |Type    | Description|
 | -----------|--------|------------|
-| username   | String | username|
+| email   | String | email|
 | password   | String | password|
 
 ### Data Object Response
@@ -42,9 +42,8 @@
 
 | Field Name  | Type   | Description  |
 | ------------|--------| ------------|
-| username    | String   | username |
-| fullName   | String | Họ tên của user|
 | email   | String | email của user|
+| fullName   | String | Họ tên của user|
 | phoneNumber| String | SĐT của user|
 | role| Integer | Quyền Hạn của user `(0 - SUPERADMIN/ 1 - ADMIN)`|
 | status| Integer | Trạng Thái Tài Khoản `(0 - Bị Khóa/ 1 - Bình thường)`|
@@ -58,7 +57,6 @@
     "data": {
         "token": "eyJhbGciOiJIUzUxMiJ9.eyJzdWIiOiJ0ZXN0dHlwZTJAZ21haWwuY29tIiwicm9sZSI6MiwiZXhwIjoxNTcxNDczMTk4LCJpYXQiOjE1NzEzODY3OTh9.b_zWoRoyqiJggdqAKjYeFPFzmKfBClE27qrYPyDho4wAvue6_L_vfUxGdE-YeraGE-XcZSIpNmThV28dFoci0w",
         "user": {
-            "username": "admin",
             "fullName": "TEST N",
             "email": "admin@gmail.com",
             "phoneNumber": "0123456789",
@@ -81,10 +79,10 @@
 | Method | Path| Body | Description| Response|
 | -----------|--------| -----------|--------|--------|
 | GET | `/api/users`| |Get all users| List`<UserEntity>`|
-| GET |`/api/users/{username}`|| Get 1 user with {username}|UserEntity|
+| GET |`/api/users/{email}`|| Get 1 user with {email}|UserEntity|
 | POST| `/api/users`| UserEntity| Create new User||
-| PUT| `/api/users/{username}` | UserEntity| Update user with {username}| |
-| PUT | `/api/users/changepassword/{username}`|{username, password}| Change password for user with {username}||
+| PUT| `/api/users/{email}` | UserEntity| Update user with {username}| |
+| PUT | `/api/users/changepassword/{email}`|{email, password}| Change password for user with {email}||
 
 
 ### <b>UserEntity khi (CREATE)</b>
@@ -92,10 +90,9 @@
 
 | Field Name  | Type   | Description  |
 | ------------|--------| ------------|
-| username    | String   | username |
+| email   | String | email của user|
 | password    | String   | password |
 | fullName   | String | Họ tên của user|
-| email   | String | email của user|
 | phoneNumber| String | SĐT của user|
 
 ### <b>UserEntity khi (UPDATE)</b>
@@ -103,9 +100,8 @@
 
 | Field Name  | Type   | Description  |
 | ------------|--------| ------------|
-| username    | String   | username |
-| fullName   | String | Họ tên của user|
 | email   | String | email của user|
+| fullName   | String | Họ tên của user|
 | phoneNumber| String | SĐT của user|
 | status| Integer | Trạng Thái Tài Khoản `(0 - Bị Khóa/ 1 - Bình thường)`|
 
@@ -113,7 +109,7 @@
 
 | Field Name  | Type   | Description  |
 | ------------|--------| ------------|
-| username    | String   | username |
+| email   | String | email của user|
 | oldPassword    | String   | mật khẩu cũ |
 | newPassword    | String   | mật khẩu mới |
 
@@ -125,7 +121,6 @@
     "returnMessage": "Thành Công",
     "data": [
         {
-            "username": "admin",
             "fullName": "TEST N",
             "email": "admin@gmail.com",
             "phoneNumber": "0123456789",
@@ -133,7 +128,6 @@
             "status": 1
         },
         {
-            "username": "test",
             "fullName": "TEST 2",
             "email": "test@gmail.com",
             "phoneNumber": "0948202709",
