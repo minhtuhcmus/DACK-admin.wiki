@@ -137,3 +137,26 @@
     ]
 }
 ```
+
+## 3. API quản lý Skill
+
+<ul>
+      <li>Protocol: HTTP</li>
+      <li>Content-type: application/json</li>
+</ul>
+
+## Request
+
+| Method | Path| Body | Description| Response|
+| -----------|--------| -----------|--------|--------|
+| GET | `/api/skills`| |Get all skills| List`<SkillEntity>`|
+| GET |`/api/skills/{skillID}`|| Get 1 skill with {skillID}|SkillEntity|
+| POST| `/api/skills`| SkillEntity| Create new skill||
+| PUT| `/api/skills/{skillID}` | SkillEntity| Update skill with {skillID}| |
+| DELETE| `/api/skills/{skillID}` | | Delete skill with {skillID}| |
+
+### SkillEntity
+| Field Name |Type    | Description|
+| -----------|--------|------------|
+| skillID      | Integer | ID cuả skill|
+| skillName   | String | tên của skill|
