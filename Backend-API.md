@@ -67,7 +67,7 @@
 }
 ```
 
-## 2. API quản lý User
+## 2. API quản lý ADMIN
 
 <ul>
       <li>Protocol: HTTP</li>
@@ -78,11 +78,11 @@
 
 | Method | Path| Body | Description| Response|
 | -----------|--------| -----------|--------|--------|
-| GET | `/api/users`| |Get all users| List`<UserEntity>`|
-| GET |`/api/users/{email}`|| Get 1 user with {email}|UserEntity|
-| POST| `/api/users`| UserEntity| Create new User||
-| PUT| `/api/users/{email}` | UserEntity| Update user with {username}| |
-| PUT | `/api/users/changepassword/{email}`|{email, password}| Change password for user with {email}||
+| GET | `/api/admins`| |Get all admins| List`<AdminEntity>`|
+| GET |`/api/admins/{email}`|| Get 1 admin with {email}|AdminEntity|
+| POST| `/api/admins`| AdminEntity| Create new admin||
+| PUT| `/api/admins/{email}` | AdminEntity| Update admin with {email}| |
+| PUT | `/api/admins/changepassword/{email}`|{oldPassword, newPassword}| Change password for admin with {email}||
 
 
 ### <b>UserEntity khi (CREATE)</b>
@@ -160,3 +160,248 @@
 | -----------|--------|------------|
 | skillID      | Integer | ID cuả skill|
 | skillName   | String | tên của skill|
+
+### Example
+```json
+{
+    "returnCode": 1,
+    "returnMessage": "Success",
+    "data": [
+        {
+            "skillID": 1,
+            "skillName": "C#"
+        },
+        {
+            "skillID": 2,
+            "skillName": "Java"
+        },
+        {
+            "skillID": 3,
+            "skillName": "Math"
+        },
+        {
+            "skillID": 4,
+            "skillName": "Physic"
+        }
+    ]
+}
+```
+
+## 4. API quản lý USER
+
+<ul>
+      <li>Protocol: HTTP</li>
+      <li>Content-type: application/json</li>
+</ul>
+
+## Request
+
+| Method | Path| Body | Description| Response|
+| -----------|--------| -----------|--------|--------|
+| GET | `/api/users`| |Get all users| List`<UserEntity>`|
+| GET |`/api/users/{email}`|| Get 1 user with {email}|UserEntity|
+| PUT| `/api/users/{email}` | {status}| Update user with {email}| |
+- Chỉ cho phép thay đổi status của user `(0 - BLOCKED/ 1 - ACTIVE)`
+
+### <b>UserEntity</b>
+
+| Field Name  | Type   | Description  |
+| ------------|--------| ------------|
+| email   | String | email của user|
+| fullName   | String | Họ tên của user|
+| phoneNumber| String | SĐT của user|
+| address| String | Địa chỉ của user|
+| avatar| String | avatar|
+| type| Integer | Loại tài khoản (1 - GIÁO VIÊN/ 2 - HỌC SINH)|
+| status| Integer | Trạng thái tài khoản (0 - BLOCKED/ 1 - ACTIVE)|
+
+### Example
+
+```json
+{
+    "returnCode": 1,
+    "returnMessage": "Success",
+    "data": [
+        {
+            "email": "admin2@gmail.com",
+            "fullName": "ADMIN",
+            "phoneNumber": "0123456789",
+            "address": "VNG",
+            "avatar": "https://www.speakingtigerbooks.com/wp-content/uploads/2017/05/default-avatar.png",
+            "type": 1,
+            "status": 1
+        },
+        {
+            "email": "student@gmail.com",
+            "fullName": "ADMIN",
+            "phoneNumber": "0123456789",
+            "address": "VNG",
+            "avatar": "https://www.speakingtigerbooks.com/wp-content/uploads/2017/05/default-avatar.png",
+            "type": 2,
+            "status": 2
+        }
+    ]
+}
+```
+
+## 4. API quản lý hợp đồng
+
+<ul>
+      <li>Protocol: HTTP</li>
+      <li>Content-type: application/json</li>
+</ul>
+
+## Request
+
+| Method | Path| Body | Description| Response|
+| -----------|--------| -----------|--------|--------|
+| GET | `/api/contracts`| |Get all contracts| List`<ContractEntity>`|
+| GET |`/api/contracts/{contractID}`|| Get 1 contract with {contractID}|ContractEntity|
+| PUT| `/api/contracts/{contractID}` | {status}| Update contract with {contractID}| |
+
+
+### <b>ContractEntity</b>
+
+| Field Name  | Type   | Description  |
+| ------------|--------| ------------|
+| contractID   | Integer | ID của hợp đồng|
+| teacherEmail   | String | Email người dạy|
+| studentEmail| String | Email người học|
+| subject| String | Môn học|
+| creationDate| String | Ngày tạo hợp đồng|
+| startDate| String | Ngày bắt đầu|
+| endDate   | String | Ngày kết thúc|
+| signedPrice   | Long | Giá khi ký hợp đồng|
+| totalHour| Integer | Tổng số giờ dạy|
+| totalPrice| Long | Tổng giá tiền của hợp đồng|
+| review| String | Nhận xét của người học về hợp đồng|
+| rating| Float | Điểm đánh giá của người học về hợp đồng|
+| status| Integer | Trạng thái hợp đồng|
+
+- Các trạng thái có thể có của hợp đồng :
+```
+0 - HỦY
+1 - HOÀN TẤT
+2 - ĐANG CHỜ NGƯỜI DẠY ĐỒNG Ý
+3 - ĐANG DẠY
+4 - ĐANG KHIẾU NẠI
+```
+
+- Chỉ cho phép thay đổi status của hợp đồng thành các trạng thái sau đây:  
+```
+0 - HỦY
+1 - HOÀN TẤT
+```
+### Example
+
+```json
+{
+    "returnCode": 1,
+    "returnMessage": "Success",
+    "data": [
+        {
+            "contractID": 1,
+            "teacherEmail": "admin@gmail.com",
+            "studentEmail": "student2@gmail.com",
+            "subject": "C#",
+            "creationDate": "2019-12-14",
+            "startDate": "2019-12-15",
+            "endDate": "2019-12-31",
+            "signedPrice": 40000,
+            "totalHour": 10,
+            "totalPrice": 400000,
+            "review": "test",
+            "rating": 4.8,
+            "status": 1,
+            "updDate": "2019-12-15 18:37:07"
+        }
+    ]
+}
+```
+
+## 4. API quản lý khiếu nại
+
+## Request
+
+| Method | Path| Body | Description| Response|
+| -----------|--------| -----------|--------|--------|
+| GET | `/api/complaints`| |Get all complaints| List`<ComplaintEntity>`|
+| GET |`/api/complaints/{complaintsID}`|| Get 1 complaint with {complaintsID}|ComplaintEntity|
+| GET |`/api/complaints/chat/{complaintsID}`|| Get chat history of complaint with {complaintsID}|List`<ChatEntity>`|
+| PUT| `/api/complaints/{complaintsID}` | {status}| Update complaint with {complaintsID}| |
+
+
+### <b>ComplaintEntity</b>
+
+| Field Name  | Type   | Description  |
+| ------------|--------| ------------|
+| complaintID   | Integer | ID của Khiếu nại|
+| content   | String | Nội dung khiếu nại|
+| status| Integer | Trạng thái khiếu nại|
+
+- Các trạng thái có thể có của khiếu nại :
+```
+0 - TỪ CHỐI XỬ LÝ
+1 - TIẾP NHẬN
+2 - ĐANG CHỜ XỬ LÝ
+```
+
+- Chỉ cho phép thay đổi status của hợp đồng thành các trạng thái sau đây:  
+```
+0 - TỪ CHỐI XỬ LÝ
+1 - TIẾP NHẬN
+```
+### Example
+
+```json
+{
+    "returnCode": 1,
+    "returnMessage": "Success",
+    "data": {
+        "complaintID": 1,
+        "contractID": 1,
+        "content": "khiếu nại",
+        "status": 2,
+        "updDate": "2019-12-15 18:48:03"
+    }
+}
+```
+
+### <b>ChatEntity</b>
+
+| Field Name  | Type   | Description  |
+| ------------|--------| ------------|
+| timestamp   | String | Thời gian gửi tin nhắn|
+| sender   | Integer | Người gửi `(1 - GIÁO VIÊN/ 2 -HỌC SINH)`|
+| message| String | Nội dung tin nhắn|
+
+### Example
+
+```json
+{
+    "returnCode": 1,
+    "returnMessage": "Success",
+    "data": [
+        {
+            "timestamp": "2019-12-15 15:08:00",
+            "sender": 2,
+            "message": "hello teacher"
+        },
+        {
+            "timestamp": "2019-12-15 15:08:30",
+            "sender": 1,
+            "message": "hi student "
+        },
+        {
+            "timestamp": "2019-12-15 15:09:00",
+            "sender": 2,
+            "message": "test"
+        },
+        {
+            "timestamp": "2019-12-15 15:10:00",
+            "sender": 1,
+            "message": "test 2"
+        }
+    ]
+}
+```
