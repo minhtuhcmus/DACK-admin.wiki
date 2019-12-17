@@ -7,3 +7,4 @@
 |-3 | Can not get... | Không thể lấy thông tin...(dùng chung cho các method GET)|
 |-4 | Username Is Already Existed. Please Choose Another Username. | Tên đăng nhập đã tồn tại (khi tạo user)|
 |-5 | Account Has Been Blocked | Tài khoản đã bị khóa|
+|-6 | Status Not Valid | Trạng thái mới không hợp lệ|
