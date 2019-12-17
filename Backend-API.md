@@ -284,7 +284,6 @@
 1 - HOÀN TẤT
 2 - ĐANG CHỜ NGƯỜI DẠY ĐỒNG Ý
 3 - ĐANG DẠY
-4 - ĐANG KHIẾU NẠI
 ```
 
 - Chỉ cho phép thay đổi status của hợp đồng thành các trạng thái sau đây:  
@@ -336,6 +335,7 @@
 | Field Name  | Type   | Description  |
 | ------------|--------| ------------|
 | complaintID   | Integer | ID của Khiếu nại|
+| contractID   | Integer | ID của hợp đồng tương ứng|
 | content   | String | Nội dung khiếu nại|
 | status| Integer | Trạng thái khiếu nại|
 
