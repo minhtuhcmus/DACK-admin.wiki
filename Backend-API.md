@@ -326,7 +326,7 @@
 | -----------|--------| -----------|--------|--------|
 | GET | `/api/complaints`| |Get all complaints| List`<ComplaintEntity>`|
 | GET |`/api/complaints/{complaintsID}`|| Get 1 complaint with {complaintsID}|ComplaintEntity|
-| GET |`/api/complaints/chat/{complaintsID}`|| Get chat history of complaint with {complaintsID}|List`<ChatEntity>`|
+| GET |`/api/complaints/chat/{contractID}`|| Get chat history of contract with {contractID}|List`<ChatEntity>`|
 | PUT| `/api/complaints/{complaintsID}` | {status}| Update complaint with {complaintsID}| |
 
 
